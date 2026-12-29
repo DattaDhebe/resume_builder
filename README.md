@@ -2,7 +2,7 @@
   <img src="docs/assets/project-banner.svg" alt="Dhebe Resume Builder — From career details to a printable resume." width="100%">
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#a-guided-code-tour">Code tour</a> · <a href="#development">Development</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#try-text-import">Try text import</a> · <a href="#a-guided-code-tour">Code tour</a> · <a href="#development">Development</a></p>
 
 
 A Flutter application for drafting, editing and exporting resumes. The repository includes structured resume models, local persistence, text import, template selection, and a PDF preview/export workflow.
@@ -34,6 +34,28 @@ flutter build apk --release
 ```
 
 Use the Android project under [android](android) for signing and device configuration. No app-store release or downloadable production build is claimed here.
+
+## Try text import
+
+Open **Import Existing Resume**, paste this fictional example and select **Import to New Draft**.
+
+```text
+Mira Example
+Mobile Developer
+mira@example.com
+
+Skills
+Dart, Flutter, Dart
+
+Experience
+Mobile Developer | Example Studio
+Jan 2024 - Present
+- Built a screen for comparing PDF layouts.
+```
+
+In the editor, check that the draft shows **Mira Example** and `mira@example.com`. The skills list should contain **Dart** and **Flutter** once each. Under Experience, look for one Mobile Developer role at Example Studio with the date range and one highlight.
+
+Keep each heading on its own line. The [importer](lib/services/resume_import_service.dart) recognizes `Skills` as a heading but treats `Skills: Dart, Flutter` as ordinary text. If skills are missing, move them to the next line and try again.
 
 ## A guided code tour
 
